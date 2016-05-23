@@ -25,3 +25,19 @@ This creates a folder with following structure:
      wwwroot
 
 dnx `web` ought to be run from the `approot\src\Five` folder.  Then the React sample client can be reached from `localhost:5000`.
+
+
+##Docker##
+We make the assumption that the reader knows [Docker](https://docs.docker.com/engine/installation/windows/).  Our use of Docker is through the normal `docker-machine` virtual box that most people recognize before the [Beta for Windows](http://www.hanselman.com/blog/DockerForWindowsBetaAnnounced.aspx) came out.  We used the older [RC1 images](https://github.com/aspnet/aspnet-docker) then upgraded them from the command line in the Linux shell (`docker exec -i -t <asp core image> /bin/bash`).  Now the RC2 images are accessible from the [Asp Net Core](https://hub.docker.com/r/microsoft/dotnet/) tool chain.
+
+A container from RC1 would be defined like:
+
+     docker run
+       -t
+       --detach
+       --publish=5000:5000
+       --name Five
+       --volume=<use the same output folder from the dnx publish>:/app
+       microsoft/aspnet:1.0.0-rc1-update1-coreclr
+
+Once inside the container (via the Bash shell), make sure to update the coreclr runtime with dnvm just like we did on Windows and then the Five project is started with `dnx web` from the /app mount point.
