@@ -1,0 +1,4 @@
+#Executing locally#
+When RC1 and the nightly RC2 [builds](https://www.myget.org/F/azureadwebstacknightly/api/v3/index.json) came out our version of Visual Studio only could kick start the full Net framework from the project settings (i.e. the **launchSettings.json**).  However, this wasn't the target framework when running under Docker.  There are 2 frameworks in the **project.json**.  The first is for the full blown Net and the other is the NetStandardapp 1.5, specially the dnxcore50 platform.  Just as an aside, We decided early on not to play around with Mono and looked solely at the slimmed down Asp Net Core.  This section explains how to build, publish and run the project on a Windows Core platform and for Linux with Docker.
+
+##Windows##
