@@ -40,4 +40,4 @@ A container from RC1 would be defined like:
        --volume=<use the same output folder from the dnx publish>:/app
        microsoft/aspnet:1.0.0-rc1-update1-coreclr
 
-Once inside the container (via the Bash shell), make sure to update the coreclr runtime with dnvm just like we did on Windows and then the Five project is started with `dnx web` from the /app mount point.
+Once inside the container (via the Bash shell), make sure to update the coreclr runtime with dnvm just like we did on Windows and then the Five project is started with `dnx web` from the `/app` mount point.
